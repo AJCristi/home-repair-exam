@@ -45,11 +45,11 @@ Each result includes a `pricePosition` field: `"above"`, `"below"`, or `"equal"`
 
 ## Assumptions
 
-1. **Structured address object** — A real property listing frontend (e.g. Domain, REA) collects address components in separate form fields. The API accepts `address` as a nested object (`streetNumber`, `streetName`, `suburb`, `state`, `postcode`) rather than a flat string, so suburb is always a discrete, validatable value with no string parsing required.
-2. **salePrice units** — Stored and compared as a plain number (dollars). No currency conversion.
-3. **Case insensitivity** — The `?suburb=` filter is case-insensitive.
-4. **Average scope** — `pricePosition` is always relative to the suburb derived from each property's own address, not the filter parameter.
-5. **Single-property suburb** — When a suburb has only one property, that property's `pricePosition` is `"equal"` (it equals the average, which is itself).
+1. **Structured address object**: A real property listing frontend collects address components in separate form fields. The API accepts `address` as a nested object (`streetNumber`, `streetName`, `suburb`, `state`, `postcode`) rather than a flat string, so suburb is always a discrete, validatable value with no string parsing required.
+2. **salePrice units**: Stored and compared as a plain number (AUD). No currency conversion.
+3. **Case insensitivity**:  The `?suburb=` filter is case-insensitive.
+4. **Average scope**: `pricePosition` is always relative to the suburb derived from each property's own address, not the filter parameter.
+5. **Single-property suburb**: When a suburb has only one property, that property's `pricePosition` is `"equal"` (it equals the average, which is itself).
 
 ## Scaling Considerations
 
